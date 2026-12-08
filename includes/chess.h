@@ -39,7 +39,7 @@
 
 extern char sound_path[1][128];
 
-static char map[8][9] = {
+static char map[9][9] = {
 	{"52041025"},
 	{"33333333"},
 	{"66666666"},
