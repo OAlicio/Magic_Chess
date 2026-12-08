@@ -8,23 +8,48 @@
 #include <string.h>
 #include <stdio.h>
 
+//UI
 #define UNSELECTED 0
 #define SELECTED 1
+#define MENU 0
+#define PLAY 1
 
+//UX
+#define CURSOR_SOUND 0
+
+//GAME_TILES
 #define WHITES 0xF5F0E6FF
 #define BLACKS 0x343434FF
 
+//COLORS
 #define WHITE 0xE8E8E8FF
 #define BLACK 0x555B66FF
 
+//WINDOW SIZE
 #define WIDTH 720
-#define HEIGHT 480
+#define HEIGHT 640
 
-#define MENU 0
-#define PLAY 1
-#define CURSOR_SOUND 0
+//PIECES NAMES
+#define BISHOP	0
+#define KING	1
+#define KNIGHT	2
+#define PAWN	3
+#define QUEEN	4
+#define ROOK	5
 
 extern char sound_path[1][128];
+
+static char map[8][9] = {
+	{"52041025"},
+	{"33333333"},
+	{"66666666"},
+	{"66666666"},
+	{"66666666"},
+	{"66666666"},
+	{"33333333"},
+	{"52041025"}
+};
+
 typedef struct s_menu_selector
 {
 	uint8_t selected_box;
@@ -43,6 +68,13 @@ typedef struct s_size
 	int height;
 } t_size;
 
+typedef struct s_images
+{
+	int width;
+	int height;
+	mlx_image image;
+} t_images;
+
 typedef struct s_vars
 {
 	uint8_t game_state;
@@ -53,6 +85,7 @@ typedef struct s_vars
 	mlx_window win;
 	mlx_image canvas;
 	mlx_window canvas_win;
+	t_images pieces[2][6];
 } t_vars;
 
 void update(void *arg);
@@ -60,6 +93,7 @@ void key_events(int key, void *param);
 void window_events(int event, void *param);
 void draw_start(mlx_context *mlx, mlx_window *win);
 void draw_board(mlx_context *mlx, mlx_window *win);
+void draw_pieces(mlx_context *mlx, mlx_window *win, t_vars *vars);
 void draw_menu_widgets(mlx_context *mlx, mlx_window *win, t_vars *vars);
 void draw_empty_rect(mlx_context *mlx, mlx_window *win, t_vect2 start,
 		t_size size, mlx_color color, char *text, t_vect2 text_offset);
