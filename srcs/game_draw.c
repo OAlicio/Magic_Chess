@@ -53,38 +53,56 @@ void draw_pieces(mlx_context *mlx, mlx_window *win, t_vars *vars)
 			if (map[max_cr.y][max_cr.x] - '0' == BISHOP)
 			{
 				mlx_put_transformed_image_to_window(*mlx, *win,
-					vars->pieces[b_or_w][BISHOP].image, start.x, start.y,
-					75.0f / vars->pieces[b_or_w][BISHOP].width, 75.0f / vars->pieces[b_or_w][BISHOP].width, 0);
+					vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[BISHOP].image, start.x, start.y,
+					75.0f / vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[BISHOP].width, 75.0f / vars->pieces[map_color[max_cr.y]
+					[max_cr.x]][BISHOP].width, 0);
 			}
 			else if (map[max_cr.y][max_cr.x] - '0' == KING)
 			{
 				mlx_put_transformed_image_to_window(*mlx, *win,
-					vars->pieces[b_or_w][KING].image, start.x, start.y,
-					75.0f / vars->pieces[b_or_w][KING].width, 75.0f / vars->pieces[b_or_w][KING].width, 0);
+					vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[KING].image, start.x, start.y,
+					75.0f / vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[KING].width, 75.0f / vars->pieces[map_color[max_cr.y]
+					[max_cr.x]][KING].width, 0);
 			}
 			else if (map[max_cr.y][max_cr.x] - '0' == KNIGHT)
 			{
 				mlx_put_transformed_image_to_window(*mlx, *win,
-					vars->pieces[b_or_w][KNIGHT].image, start.x, start.y,
-					75.0f / vars->pieces[b_or_w][KNIGHT].width, 75.0f / vars->pieces[b_or_w][KNIGHT].width, 0);
+					vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[KNIGHT].image, start.x, start.y,
+					75.0f / vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[KNIGHT].width, 75.0f / vars->pieces[map_color[max_cr.y]
+					[max_cr.x]][KNIGHT].width, 0);
 			}
 			else if (map[max_cr.y][max_cr.x] - '0' == PAWN)
 			{
 				mlx_put_transformed_image_to_window(*mlx, *win,
-						vars->pieces[b_or_w][PAWN].image, start.x, start.y,
-						75.0f / vars->pieces[b_or_w][PAWN].width, 75.0f / vars->pieces[b_or_w][PAWN].width, 0);
+					vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[PAWN].image, start.x, start.y,
+					75.0f / vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[PAWN].width, 75.0f / vars->pieces[map_color[max_cr.y]
+					[max_cr.x]][PAWN].width, 0);
 			}
 			else if (map[max_cr.y][max_cr.x] - '0' == QUEEN)
 			{
 				mlx_put_transformed_image_to_window(*mlx, *win,
-					vars->pieces[b_or_w][QUEEN].image, start.x, start.y,
-					75.0f / vars->pieces[b_or_w][QUEEN].width, 75.0f / vars->pieces[b_or_w][QUEEN].width, 0);
+					vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[QUEEN].image, start.x, start.y,
+					75.0f / vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[QUEEN].width, 75.0f / vars->pieces[map_color[max_cr.y]
+					[max_cr.x]][QUEEN].width, 0);
 			}
 			else if (map[max_cr.y][max_cr.x] - '0' == ROOK)
 			{
 				mlx_put_transformed_image_to_window(*mlx, *win,
-					vars->pieces[b_or_w][ROOK].image, start.x, start.y,
-					75.0f / vars->pieces[b_or_w][ROOK].width, 75.0f / vars->pieces[b_or_w][ROOK].width, 0);
+					vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[ROOK].image, start.x, start.y,
+					75.0f / vars->pieces[map_color[max_cr.y][max_cr.x]]
+					[ROOK].width, 75.0f / vars->pieces[map_color[max_cr.y]
+					[max_cr.x]][ROOK].width, 0);
 			}
 		}
 	}

@@ -29,6 +29,10 @@
 #define WIDTH 720
 #define HEIGHT 640
 
+//PIECES COLOR
+#define WHITE_P 0
+#define BLACK_P 1
+
 //PIECES NAMES
 #define BISHOP	0
 #define KING	1
@@ -38,6 +42,17 @@
 #define ROOK	5
 
 extern char sound_path[1][128];
+
+static int map_color[8][8] = {
+	{0, 0, 0, 0, 0, 0, 0, 0},
+	{0, 0, 0, 0, 0, 0, 0, 0},
+	{2, 2, 2, 2, 2, 2, 2, 2},
+	{2, 2, 2, 2, 2, 2, 2, 2},
+	{2, 2, 2, 2, 2, 2, 2, 2},
+	{2, 2, 2, 2, 2, 2, 2, 2},
+	{1, 1, 1, 1, 1, 1, 1, 1},
+	{1, 1, 1, 1, 1, 1, 1, 1}
+};
 
 static char map[9][9] = {
 	{"52041025"},
